@@ -6,7 +6,7 @@ name: civic-issue-tracker
 
 services:
   postgres:
-    image: postgis/postgis:18-3.6@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677
+    image: postgis/postgis:18-3.7@sha256:5444531ee802df86c55f9c9b36f95b1c56b99768278c48105e9e927fe8359a7a
     restart: unless-stopped
     ports:
       - "127.0.0.1:5432:5432"
@@ -28,7 +28,7 @@ services:
       - no-new-privileges:true
 
   rabbitmq:
-    image: rabbitmq:4.3.5-management-alpine@sha256:b3b8b7f95f5382a19f9ea33540e604f30aad081d37ad9aba72255135765373a1
+    image: rabbitmq:4.3.9-management-alpine@sha256:3674bd227fb0f710a1b3808eabd57d29d0f36afcb592781b9cbcfdee9871c204
     restart: unless-stopped
     ports:
       - "127.0.0.1:5672:5672"
@@ -92,7 +92,7 @@ services:
       - no-new-privileges:true
 
   mailpit:
-    image: axllent/mailpit:v1.31.2@sha256:74d609a42ec279aa63c6b4622a6fa9b5408d1ad5b1d76a1c4be40a265ce0863d
+    image: axllent/mailpit:v1.31.6@sha256:23fe39e81bde596a918000b3135c0f85dc8bb4c9ea6be274b051143f3e300387
     restart: unless-stopped
     ports:
       - "127.0.0.1:1025:1025"
@@ -109,7 +109,7 @@ services:
       - no-new-privileges:true
 
   db-init:
-    image: postgis/postgis:18-3.6@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677
+    image: postgis/postgis:18-3.7@sha256:5444531ee802df86c55f9c9b36f95b1c56b99768278c48105e9e927fe8359a7a
     restart: "no"
     depends_on:
       postgres:
